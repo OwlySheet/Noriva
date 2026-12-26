@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NØrivΔ · Fretboard</title>
+<style>
+@page { size: A4 landscape; margin: 7mm; }
+* { box-sizing: border-box; }
+body { display: flex; flex-direction: column; height: 192mm; margin: 0; overflow: hidden; color: #182126; font-family: Baskerville, "Baskerville Old Face", "Iowan Old Style", serif; }
+header { display: flex; align-items: end; justify-content: space-between; margin-bottom: 3px; padding-bottom: 4px; border-bottom: 1.5px solid #182126; }
+header h1 { margin: 0; font-size: 19px; letter-spacing: .02em; }
+header p { margin: 0; color: #617077; font-size: 10px; }
+.print-necks { display: grid; grid-template-rows: repeat(var(--neck-count), minmax(0, 1fr)); align-content: stretch; flex: 1; min-height: 0; }
+.print-neck { display: flex; flex-direction: column; align-items: center; justify-content: center; break-inside: avoid; min-height: 0; margin: 0; padding: 2px 0; text-align: center; }
+.print-neck h2 { margin: 0 0 2px; font-size: 14px; }
+.print-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 12px; min-height: 12px; margin-bottom: 2px; font-size: 9px; }
+.print-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.print-legend i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+svg { display: block; width: 100%; height: 100%; max-width: 100%; margin: 0 auto; }
+.print-necks--1 { grid-template-rows: minmax(0, 1fr); }
+.print-necks--1 { max-height: 181mm; overflow: hidden; }
+.print-necks--1 .print-neck { max-height: 181mm; padding: 0 0 5mm; overflow: hidden; }
+.print-necks--1 svg { height: 162mm; }
+.print-necks--2 svg { height: 80mm; }
+.print-necks--3 svg { height: 51mm; }
+.fret-number { font: 10px Baskerville, serif; fill: #5a6870; }
+.note-label { font: bold 8px Baskerville, serif; fill: #fff; }
+.export-missing { display: grid; place-content: center; flex: 1; text-align: center; font-family: system-ui, sans-serif; }
+.export-missing h1 { margin: 0 0 8px; font-size: 24px; }
+.export-missing p { margin: 0 0 16px; color: #617077; }
+.export-missing a { justify-self: center; padding: 9px 12px; border-radius: 6px; background: #1d5f78; color: #fff; font-weight: 700; text-decoration: none; }
+.print-preview-actions { position: fixed; z-index: 1; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #b8c5c9; border-radius: 9px; background: rgba(255,255,255,.94); box-shadow: 0 6px 20px rgba(0,0,0,.16); color: #314047; font: 12px system-ui, sans-serif; }
+.print-preview-actions button { padding: 8px 11px; border: 0; border-radius: 6px; background: #1d5f78; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@media print {
+    html, body { height: 192mm !important; overflow: hidden !important; }
+    .print-preview-actions { display: none; }
+}
+</style>
+</head>
+<body>
+<script>
+const exportMarkup = localStorage.getItem('norivFretboardPrint');
+if(exportMarkup){
+    document.body.insertAdjacentHTML('beforeend', exportMarkup);
+    document.body.insertAdjacentHTML('beforeend', '<div class="print-preview-actions"><span>Vérifie l’aperçu puis imprime.</span><button type="button" id="printFretboard">Imprimer / PDF</button></div>');
+    document.getElementById('printFretboard').addEventListener('click', () => window.print());
+} else {
+    document.body.insertAdjacentHTML('beforeend', '<main class="export-missing"><h1>Aucun aperçu à afficher</h1><p>Ouvre l’outil Fretboard, puis utilise « Aperçu avant export PDF ».</p><a href="understand.html?view=tools">Ouvrir les outils</a></main>');
+}
+</script>
+</body>
+</html>
